@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "my-sharepoint-site-client-side-solution",
+    "id": "9c830f20-7319-4492-8a12-05db23c79872",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.18.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "my-sharepoint-site description"
+      },
+      "longDescription": {
+        "default": "my-sharepoint-site description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "my-sharepoint-site Feature",
+        "description": "The feature that activates elements of the my-sharepoint-site solution.",
+        "id": "f57785f7-76ae-40b8-92cd-4c8eedfa7c05",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/my-sharepoint-site.sppkg"
+  }
+}

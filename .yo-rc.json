@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.2",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.12.0"
+    },
+    "version": "1.18.2",
+    "libraryName": "my-sharepoint-site",
+    "libraryId": "9c830f20-7319-4492-8a12-05db23c79872",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "my-sharepoint-site",
+    "solutionShortDescription": "my-sharepoint-site description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
