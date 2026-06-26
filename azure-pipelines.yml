@@ -1,0 +1,52 @@
+# Node.js
+# Build a general Node.js project with npm.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+steps:
+  # 1. Install Node.js (SPFx usually needs Node 14 or 16)
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '16.x'
+    displayName: 'Install Node.js'
+
+  # 2. Install project dependencies
+  - script: |
+      npm install
+    displayName: 'Install npm packages'
+
+  # 3. Bundle the solution for production
+  - script: |
+      gulp bundle --ship
+    displayName: 'Bundle SPFx solution'
+
+  # 4. Package the solution to generate .sppkg file
+  - script: |
+      gulp package-solution --ship
+    displayName: 'Package SPFx solution'
+
+  # 5. Publish the .sppkg file as an artifact
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: 'sharepoint/solution'
+      ArtifactName: 'drop'
+    displayName: 'Publish SPFx package artifact'
+
+  # 6. Deploy to SharePoint App Catalog using PnP PowerShell
+  - task: PowerShell@2
+    inputs:
+      targetType: 'inline'
+      script: |
+        Install-Module -Name PnP.PowerShell -Force -Scope CurrentUser
+        # Connect to your tenant App Catalog
+        Connect-PnPOnline -Url "https://maestrasoftwares.sharepoint.com/sites/appcatalog" -UseWebLogin
+        # Upload the package
+        Add-PnPApp -Path "$(Pipeline.Workspace)/drop/YourSolution.sppkg" -Scope Tenant
+        # Install the app (replace with your app ID or name)
+        Install-PnPApp -Identity "YourAppId" -Scope Tenant
+    displayName: 'Deploy SPFx app to App Catalog'
