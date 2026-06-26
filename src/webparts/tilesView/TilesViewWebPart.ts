@@ -18,7 +18,8 @@ export interface ITilesViewWebPartProps {
 }
 
 export default class TilesViewWebPart extends BaseClientSideWebPart<ITilesViewWebPartProps> {
-
+  //private _sp: ReturnType<typeof spfi> | undefined;
+  //private _sp!: ReturnType<typeof spfi>;
   private _isDarkTheme: boolean = false;
   private _environmentMessage: string = '';
   //private _sp: import("@pnp/sp", { with: { "resolution-mode": "import" } }).SPFI | undefined;
@@ -32,15 +33,21 @@ export default class TilesViewWebPart extends BaseClientSideWebPart<ITilesViewWe
         environmentMessage: this._environmentMessage,
         hasTeamsContext: !!this.context.sdks.microsoftTeams,
         userDisplayName: this.context.pageContext.user.displayName,
-        context: this.context  // ✅ now valid
+        context: this.context, // ✅ now valid
         //sp: this._sp             // optional, if you want to use PnP v3
       }
     );ReactDom.render(element, this.domElement);
   }
 
   public async onInit(): Promise<void> {
+
     await super.onInit();
-    //this._sp = spfi().using(SPFx(this.context));
+  //   setup({
+  //   sp: {
+  //     baseUrl: props.context.pageContext.web.absoluteUrl
+  //   }
+  // });
+   // this._sp = spfi().using(SPFx(this.context));  // ✅ now valid
     return this._getEnvironmentMessage().then(message => {
       this._environmentMessage = message;
     });

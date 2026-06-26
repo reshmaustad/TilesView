@@ -3,9 +3,10 @@
   "compilerOptions": {
     "target": "ES2017",
     "forceConsistentCasingInFileNames": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",   // ✅ best for SPFx
-    //moduleResolution": "node16",
+    "module": "node16",
+    //"moduleResolution": "bundler",   // ✅ best for SPFx
+    "moduleResolution": "node16",
+    //"moduleResolution": "node",
     "jsx": "react",
     "declaration": true,
     "sourceMap": true,
